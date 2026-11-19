@@ -3868,7 +3868,7 @@ static bool make_mmproj_g6(projector_type proj, mmproj_writer & w, test_model & 
                 w.tensor(p + ".head.out.bias", {736 + 2208 + 4});
                 w.tensor(p + ".mixer.weight", {5, 2});
                 w.tensor(p + ".resample.weight", {738, 735});
-                tm.gen = [](mtmd_context * ctx, std::vector<float> & out) {
+                tm.gen = [n_vocab, n_cb](mtmd_context * ctx, std::vector<float> & out) {
                     auto st = g6_gen_state(ctx);
                     if (!st) {
                         return false;
@@ -4278,7 +4278,7 @@ static bool make_mmproj_g6(projector_type proj, mmproj_writer & w, test_model & 
                 g6_tensor_data(w, "voice.v0.ref_tokens", {n_tok}, std::vector<float>(ids.begin(), ids.end()));
                 g6_tensor_data(w, "voice.v0.ref_feat", {80, 2 * n_tok}, g6_normal(80 * 2 * n_tok, "cbx.voice.feat"));
                 g6_tensor_data(w, "voice.v0.ref_spk", {192}, g6_normal(192, "cbx.voice.spk"));
-                tm.gen = [](mtmd_context * ctx, std::vector<float> & out) {
+                tm.gen = [n_codes](mtmd_context * ctx, std::vector<float> & out) {
                     auto st = g6_gen_state(ctx);
                     mtmd::bitmap voice(mtmd_gen_audio_get_voice(ctx, "v0"));
                     if (!st || !voice.ptr) {
