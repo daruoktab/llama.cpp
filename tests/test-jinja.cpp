@@ -3088,8 +3088,8 @@ static void test_string_parts(testing & t) {
     });
 
     t.test("custom mark bitfield", [](testing & t) {
-        constexpr uint32_t MARK_A = 1u << 1;
-        constexpr uint32_t MARK_B = 1u << 2;
+        static constexpr uint32_t MARK_A = 1u << 1;
+        static constexpr uint32_t MARK_B = 1u << 2;
         static auto render_marked = [](const std::string & tmpl) -> jinja::string {
             jinja::lexer lexer;
             jinja::program ast = jinja::parse_from_tokens(lexer.tokenize(tmpl));
@@ -3127,8 +3127,8 @@ static void test_string_parts(testing & t) {
     });
 
     t.test("value_mark_input", [](testing & t) {
-        constexpr uint32_t MARK_A = 1u << 1;
-        constexpr uint32_t MARK_B = 1u << 2;
+        static constexpr uint32_t MARK_A = 1u << 1;
+        static constexpr uint32_t MARK_B = 1u << 2;
         const std::string tmpl = "{{ a }}-{{ arr[0] }}{{ arr[1].k }}-{{ obj['__value__'] }}-{{ obj['__mark__'] }}";
         jinja::lexer lexer;
         jinja::program ast = jinja::parse_from_tokens(lexer.tokenize(tmpl));
